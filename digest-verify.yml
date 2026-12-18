@@ -1,0 +1,15 @@
+name: digest-verify
+on: [push, pull_request]
+jobs:
+  digest-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show environment
+        run: |
+          uname -a
+          sha256sum --version | head -1
+      - name: Verify committed SHA256SUMS manifest from clean checkout
+        run: sha256sum -c SHA256SUMS
+      - name: Show claim index head
+        run: head -20 docs/claim-evidence-index.md
